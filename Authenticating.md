@@ -15,3 +15,14 @@ Of course not all these parameters are required but `setKillOtherSessions(true)`
 final var athena = new Athena.Builder(myEmail, myPassword).setCode("111222").setKillOtherSessions(true).setHandleShutdown(true).setAcceptEula(true).build();
 ```
 
+# Full Example
+```java
+    public static void main(String[] args) {
+        try {
+            final var athena = new Athena.Builder(args[0], args[1]).setKillOtherSessions(true).setHandleShutdown(true).build();
+            System.out.println("Good to go!");
+        } catch (final FortniteAuthenticationException exception) {
+            exception.printStackTrace();
+        }
+    }
+```
