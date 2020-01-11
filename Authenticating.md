@@ -48,6 +48,7 @@ enableXmpp, loadRoster, reconnectOnError, debugXmpp;
 */
 platform;
 appType;
+```
 
 # XMPP
 Options "platform" and "appType" must be set to support XMPP as-well. Here is an example setup:
