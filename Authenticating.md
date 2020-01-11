@@ -1,28 +1,66 @@
-To create new instances of `Athena` you must build them, which requires authenticating with the epic games API.
+To create instances of `Athena` you must build them.
 
-Here is an example;
+```
+            athena = new Athena.Builder()
+                    .email(username)
+                    .password(password)
+                    .build();
+```
+
+Or, if you want to use 2FA.
+
 ```java
-final var athena = new Athena.Builder(myEmail, myPassword).setKillOtherSessions(true).setHandleShutdown(true).setAcceptEula(true).build();
+            athena = new Athena.Builder()
+                    .email(username)
+                    .password(password)
+                    .code("abcabc")
+                    .build();
 ```
 
-In the example above, once logged in previous authenticated sessions are killed, a shutdown hook is registered to kill the token on application close and the EULA is auto accepted if needed.
-
-Of course not all these parameters are required but `setKillOtherSessions(true)` and `setHandleShutdown(true)` are recommended.
-
-# 2FA Support
-2FA is supported with Athena, its as simple as providing the 2FA code.
+Here is a list of options supported:
 ```
-final var athena = new Athena.Builder(myEmail, myPassword).setCode("111222").setKillOtherSessions(true).setHandleShutdown(true).setAcceptEula(true).build();
-```
+/**
+ * Email address, password, and if 2FA is enabled the 2FA code.
+*/
+email, password, code
 
-# Full Example
+/**
+ * {@code rememberDevice} is only applicable if 2FA is being used.
+ * {@code killOtherSessions} allows you to kill other tokens that are in use.
+ * {@code acceptEula} will accept the eula if needed.
+ * {@code handleShutdown} will create a hook that will automatically close athena on shutdown.
+ * {@code refreshAutomatically} handles refreshing the access token automatically.
+*/
+rememberDevice, killOtherSessions, acceptEula, handleShutdown, refreshAutomatically;
+
+/**
+ * {@code enableXmpp} if true XMPP will be enabled and used.
+ * {@code loadRoster} if true the XMPP roster will be loaded, not recommended for large friend accounts.
+ * {@code reconnectOnError} if true the XMPP connection will be re-established in the event its closed.
+ * {@code debugXmpp} if true xmpp traffic will be logged.
+*/
+enableXmpp, loadRoster, reconnectOnError, debugXmpp;
+
+/**
+ * Platform and app types.
+ * Platform.WIN
+ * "Fortnite"
+*/
+platform;
+appType;
+
+# XMPP
+Options "platform" and "appType" must be set to support XMPP as-well. Here is an example setup:
 ```java
-    public static void main(String[] args) {
-        try {
-            final var athena = new Athena.Builder(args[0], args[1]).setKillOtherSessions(true).setHandleShutdown(true).build();
-            System.out.println("Good to go!");
-        } catch (final FortniteAuthenticationException exception) {
-            exception.printStackTrace();
-        }
-    }
+            athena = new Athena.Builder()
+                    .email(username)
+                    .password(password)
+                    .killOtherSessions()
+                    .handleShutdown()
+                    .enableXmpp()
+                    .loadRoster()
+                    .platform(Platform.WIN)
+                    .app("launcher")
+                    .enableDebugXmpp()
+                    .build();
 ```
