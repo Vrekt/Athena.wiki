@@ -51,7 +51,7 @@ appType;
 ```
 
 # XMPP
-Options "platform" and "appType" must be set to support XMPP as-well. Here is an example setup:
+Options "platform" and "app" must be set to support XMPP as-well. Here is an example setup:
 ```java
             athena = new Athena.Builder()
                     .email(username)
