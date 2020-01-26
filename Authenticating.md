@@ -1,5 +1,4 @@
-To create instances of `Athena` you must build them.
-
+# Password
 ```
             athena = new Athena.Builder()
                     .email(username)
@@ -7,61 +6,40 @@ To create instances of `Athena` you must build them.
                     .build();
 ```
 
-Or, if you want to use 2FA.
+# Using device auth.
+Using this method is preferred sometimes because some accounts (bots) will not be allowed to login via the normal way.
+But first, you have to login normally and then create a device-auth.
 
 ```java
-            athena = new Athena.Builder()
-                    .email(username)
-                    .password(password)
-                    .code("abcabc")
-                    .build();
+            final var device = new Device("Type", "Model", "OS");
+            // for example
+            final var device = new Device("LGE", "LG-H918", "9.0");
+            final var deviceAuth = athena.account().createDeviceAuth(device);
+            System.err.println(deviceAuth.deviceId());
+            System.err.println(deviceAuth.secret());
+            System.err.println(deviceAuth.accountId());
 ```
 
-Here is a list of options supported:
-```
-/**
- * Email address, password, and if 2FA is enabled the 2FA code.
-*/
-email, password, code
+Make sure you save accountId, deviceId and secret, these will be needed later to login.
 
-/**
- * {@code rememberDevice} is only applicable if 2FA is being used.
- * {@code killOtherSessions} allows you to kill other tokens that are in use.
- * {@code acceptEula} will accept the eula if needed.
- * {@code handleShutdown} will create a hook that will automatically close athena on shutdown.
- * {@code refreshAutomatically} handles refreshing the access token automatically.
-*/
-rememberDevice, killOtherSessions, acceptEula, handleShutdown, refreshAutomatically;
-
-/**
- * {@code enableXmpp} if true XMPP will be enabled and used.
- * {@code loadRoster} if true the XMPP roster will be loaded, not recommended for large friend accounts.
- * {@code reconnectOnError} if true the XMPP connection will be re-established in the event its closed.
- * {@code debugXmpp} if true xmpp traffic will be logged.
-*/
-enableXmpp, loadRoster, reconnectOnError, debugXmpp;
-
-/**
- * Platform and app types.
- * Platform.WIN
- * "Fortnite"
-*/
-platform;
-appType;
-```
-
-# XMPP
-Options "platform" and "app" must be set to support XMPP as-well. Here is an example setup:
+Now,
 ```java
             athena = new Athena.Builder()
-                    .email(username)
-                    .password(password)
-                    .killOtherSessions()
-                    .handleShutdown()
-                    .enableXmpp()
-                    .loadRoster()
-                    .platform(Platform.WIN)
-                    .app("launcher")
-                    .enableDebugXmpp()
+                    .useDeviceAuth(accountId, deviceId, secret)
+                    // insert any other options
                     .build();
 ```
+
+# Options
+
+- killOtherSessions() Allows you to kill other active sessions.
+- acceptEula() Allows you to accept the EULA on login (for new accounts)
+- kairos() Grants you a kairos token for various other services.
+- token() Allows you to set the authorization token on login.
+- handleShutdown() Will automatically create a shutdown hook and clean up on exit
+- refreshAutomatically() Will automatically re-authenticate when the access token expires
+- enableXmpp() Enables XMPP.
+- reconnectOnError() Will automatically re-connect on XMPP error (Recommended)
+- enableDebugXmpp() Outputs XMPP traffic
+- platform Sets the XMPP platform.
+- app Sets the XMPP app, valid: "launcher", "Fortnite"
