@@ -94,7 +94,7 @@ You can listen for events such as (friend request, friend request accepted/decli
 
 Each event has a special class where you can retrieve their account and also accept friend requests, for example:
 ```java
-    @FriendEvents
+    @FriendEvent
     public void onFriendAccepted(FriendAcceptedEvent event) {
         final var account = event.account();
         System.err.println("account " + account.displayName() + " accepted your friend request.");
@@ -104,7 +104,7 @@ Each event has a special class where you can retrieve their account and also acc
 Or:
 
 ```java
-    @FriendEvents
+    @FriendEvent
     public void onFriendRequest(FriendRequestEvent event) {
         final var profile = event.accept();
         // do something...
@@ -153,12 +153,12 @@ athena.friend().registerEventListener(new MyEventListener());
 And then you can create separate methods for handling different things. (Not all methods need to be present).
 
 ```java
-    @FriendEvents
+    @FriendEvent
     public void onFriendAccepted(FriendAcceptedEvent event) {
         System.err.println("account " + event.accountId() + " accepted your friend request.");
     }
 
-    @FriendEvents
+    @FriendEvent
     public void onFriendRequest(FriendRequestEvent event) {
         final var profile = event.accept();
         // do something...
