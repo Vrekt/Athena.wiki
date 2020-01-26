@@ -117,7 +117,7 @@ Here is an example of registering a `FriendEventListener` interface.
             athena.friend().registerEventListener(new FriendEventListener() {
                 @Override
                 public void friendRequest(FriendRequestEvent event) {
-                  // TIP: you can accept the request with event.accept();
+                    // TIP: you can accept with event.accept() which returns their profile.
                 }
 
                 @Override
@@ -137,6 +137,26 @@ Here is an example of registering a `FriendEventListener` interface.
 
                 @Override
                 public void friendAccepted(FriendAcceptedEvent event) {
+
+                }
+
+                @Override
+                public void blockListEntryRemoved(BlockListEntryApiObject blockListEntryApiObject) {
+
+                }
+
+                @Override
+                public void blockListEntryRemoved(BlockListUpdate blockListUpdate) {
+
+                }
+
+                @Override
+                public void blockListEntryAdded(BlockListEntryApiObject blockListEntryApiObject) {
+
+                }
+
+                @Override
+                public void blockListEntryAdded(BlockListUpdate blockListUpdate) {
 
                 }
             });
