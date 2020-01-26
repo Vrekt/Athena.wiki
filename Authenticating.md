@@ -6,7 +6,7 @@
                     .build();
 ```
 
-# Using device auth.
+# Device Auth
 Using this method is preferred sometimes because some accounts (bots) will not be allowed to login via the normal way.
 But first, you have to login normally and then create a device-auth.
 
@@ -29,6 +29,21 @@ Now,
                     // insert any other options
                     .build();
 ```
+# XMPP
+Here are recommended XMPP settings, of course you can add or change anything.
+
+```
+            athena = new Athena.Builder()
+                    .email(username)
+                    .password(password)
+                    .handleShutdown()
+                    .enableXmpp()
+                    .reconnectOnError()
+                    .platform(Platform.WIN)
+                    .app("Fortnite")
+                    .build();
+```
+
 
 # Options
 
