@@ -10,6 +10,8 @@
 Using this method is preferred sometimes because some accounts (bots) will not be allowed to login via the normal way.
 But first, you have to login normally and then create a device-auth.
 
+1. Login normally, then once you are done execute the code below fitting them to your needs/specs.
+
 ```java
             final var device = new Device("Type", "Model", "OS");
             // for example
@@ -19,10 +21,11 @@ But first, you have to login normally and then create a device-auth.
             System.err.println(deviceAuth.secret());
             System.err.println(deviceAuth.accountId());
 ```
+**Make sure you save accountId, deviceId and secret, these will be needed later to login.**
 
-Make sure you save accountId, deviceId and secret, these will be needed later to login.
+2. Now, logout/exit the application, then follow below to login with your new Device Auth and you are good to go!
 
-Now,
+
 ```java
             athena = new Athena.Builder()
                     .useDeviceAuth(accountId, deviceId, secret)
