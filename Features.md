@@ -1,5 +1,3 @@
-# Features
-
 ### Configuration
 When building new instances of `Athena` there are many configuration options available:
 - Device Auth support
