@@ -30,6 +30,14 @@ athena.party().setCharacter("CID_158_Athena_Commando_F_StarsAndStripes");
     }
 ```
 
+### Creating your own party
+```java
+            athena.party().createParty(PartyPrivacy.PUBLIC);
+            athena.party().invite("accountId");
+
+            athena.party().setCharacter("CID_158_Athena_Commando_F_StarsAndStripes");
+```
+
 ### Setting your character skin
 ```java
 athena.party().setCharacter("character ID");
